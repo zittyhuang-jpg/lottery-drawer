@@ -1,0 +1,180 @@
+body {
+    font-family: '微軟正黑體', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #f0f0f5 0%, #d4e0e8 100%); /* 淺色漸變背景 */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+h1 {
+    color: #3f51b5; /* 標題顏色 */
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 抽籤結果區樣式 --- */
+.result-area {
+    min-height: 250px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 3px solid #ff9800; /* 突出的邊框 */
+    border-radius: 15px;
+    background-color: #fffde7; /* 淺黃色背景 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease-in-out;
+}
+
+#instruction {
+    font-size: 1.2em;
+    color: #757575;
+    margin-bottom: 20px;
+}
+
+/* 抽出的號碼 - 呈現最大 */
+.drawn-number {
+    font-size: 8em; /* 最大字體 */
+    font-weight: bold;
+    color: #e91e63; /* 醒目的顏色 */
+    margin: 10px 0;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+    /* 初始狀態隱藏，只在抽出時顯示 */
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.5s ease-in-out;
+}
+
+.drawn-number.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 搭配的文字 - 次之 */
+.drawn-text {
+    font-size: 2em; /* 次之字體 */
+    color: #4caf50; /* 綠色 */
+    font-style: italic;
+    margin-top: 10px;
+    min-height: 2.5em; /* 確保高度穩定 */
+    /* 初始狀態隱藏，只在抽出時顯示 */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-in-out 0.2s; /* 稍微延遲出現 */
+}
+
+.drawn-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- 按鈕樣式 --- */
+.draw-button, .reset-button {
+    padding: 15px 30px;
+    font-size: 1.5em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.draw-button {
+    background-color: #ff5722; /* 橙紅色 */
+    color: white;
+    margin-bottom: 30px;
+}
+
+.draw-button:hover:not(:disabled) {
+    background-color: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+.draw-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.reset-button {
+    background-color: #607d8b; /* 藍灰色 */
+    color: white;
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 1.2em;
+}
+
+.reset-button:hover:not(:disabled) {
+    background-color: #455a64;
+    transform: scale(1.05);
+}
+
+.reset-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* --- 歷史紀錄區樣式 --- */
+.history-area {
+    margin-top: 30px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.history-area h2 {
+    color: #00796b;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+#drawn-count {
+    font-weight: bold;
+    color: #ff5722;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.history-item {
+    background-color: #e0f7fa; /* 淺藍色 */
+    color: #00bcd4;
+    padding: 5px 10px;
+    border-radius: 50%; /* 圓形 */
+    font-weight: bold;
+    font-size: 1.1em;
+    min-width: 40px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s;
+}
+
+.history-item:hover {
+    background-color: #b2ebf2;
+}
